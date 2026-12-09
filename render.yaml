@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: task-manager-react-frontend
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_LARAVEL_API_URL
+        sync: false
+      - key: VITE_DJANGO_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
